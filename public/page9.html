@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Halotel HaloPesa Tanzania - Mafanikio</title>
+    
+    <!-- ✅ Telegram SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        :root {
+            --halo-orange: #FF6600;
+            --halo-orange-dark: #E05500;
+            --halo-gradient: linear-gradient(180deg, #FF7B1A 0%, #FF6600 100%);
+            --halo-dark: #1A1A1A;
+            --bg-color: #ffffff;
+            --text-dark: #1A1A1A;
+            --text-muted: #666666;
+            --warning-bg: #FFF5EE;
+            --warning-border: #FF6600;
+            --warning-title: #D95300;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--halo-orange);
+            margin: 0;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .screen-container {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--bg-color);
+            border-radius: 28px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Checkmark Circle Icon */
+        .check-circle {
+            width: 80px;
+            height: 80px;
+            background: var(--halo-gradient);
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 16px rgba(255, 102, 0, 0.35);
+        }
+
+        /* Title Header */
+        .congrats-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--halo-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .sub-text {
+            color: var(--text-muted);
+            font-size: 15px;
+            text-align: center;
+            line-height: 1.4;
+            margin-bottom: 25px;
+            padding: 0 10px;
+        }
+
+        /* Approved Amount Halotel Card */
+        .amount-box {
+            width: 100%;
+            background: var(--halo-gradient);
+            border-radius: 16px;
+            padding: 22px 15px;
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+        }
+
+        .amount-label {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .amount-value {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        /* Notice Card */
+        .info-card {
+            width: 100%;
+            background-color: var(--warning-bg);
+            border: 1.5px solid var(--warning-border);
+            border-radius: 16px;
+            padding: 20px 18px;
+            margin-bottom: 25px;
+        }
+
+        .info-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            color: var(--warning-title);
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .info-body {
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: #4a4a4a;
+        }
+
+        /* Detail List */
+        .details-list {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .details-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 16px;
+        }
+
+        .icon-bg {
+            width: 44px;
+            height: 44px;
+            background-color: #FFF5EE;
+            border: 1px solid #FFD8BF;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .detail-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .detail-val {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        /* Quick Actions */
+        .action-title {
+            width: 100%;
+            font-weight: 800;
+            margin: 15px 0 12px;
+            color: var(--halo-dark);
+            font-size: 15px;
+        }
+
+        .btn-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-white {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-white:hover {
+            background-color: #f8fafc;
+        }
+
+        .next-steps {
+            width: 100%;
+            background-color: #f8f9fa;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #edf2f7;
+        }
+
+        .home-btn {
+            background-color: var(--halo-orange);
+            color: #ffffff;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(255, 102, 0, 0.35);
+            transition: background-color 0.2s;
+        }
+
+        .home-btn:hover {
+            background-color: var(--halo-orange-dark);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen-container">
+        
+        <!-- Header Checkmark -->
+        <div class="check-circle">✓</div>
+        
+        <div class="congrats-title">
+            <span>🎉</span> Hongera!
+        </div>
+
+        <div class="sub-text">
+            Mkopo wako wa Halotel HaloPesa <b>umeidhinishwa!</b> Fedha zitatumwa hivi punde.
+        </div>
+
+        <!-- Approved Amount Halotel Card -->
+        <div class="amount-box">
+            <div class="amount-label">KIASI KILICHOIDHINISHWA</div>
+            <div class="amount-value" id="display-amount">TZS 300,000</div>
+        </div>
+
+        <!-- Compliance Notice -->
+        <div class="info-card">
+            <div class="info-header">⚠️ ILANI YA UFUATILIAJI</div>
+            <div class="info-body">
+                Akaunti yako ya Halotel HaloPesa lazima ibaki hai na kudumisha salio la usalama la angalau <b>10% ya kiasi cha mkopo ulioomba</b>. Amana hii ya usalama inarejeshwa kikamilifu baada ya kulipa mkopo kwa mafanikio na hufungua viwango vya juu zaidi.
+            </div>
+        </div>
+
+        <!-- Details Section -->
+        <div class="details-list">
+            <div class="details-heading">
+                <span>💳</span> Maelezo ya Mkopo
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">🇹🇿</div>
+                <div>
+                    <div class="detail-label">NAMBA YA SIMU</div>
+                    <div class="detail-val" id="display-phone">+255 ...</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">💵</div>
+                <div>
+                    <div class="detail-label">MAREJESHO YA KILA MWEZI</div>
+                    <div class="detail-val" id="display-monthly">TZS 27,000</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">📅</div>
+                <div>
+                    <div class="detail-label">MUDA WA MKOPO</div>
+                    <div class="detail-val" id="display-term">Miezi 12</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">📈</div>
+                <div>
+                    <div class="detail-label">KIWANGO CHA RIBA</div>
+                    <div class="detail-val">5% kwa mwaka</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="action-title">Hatua za Haraka</div>
+        <div class="btn-list">
+            <div class="btn-white">💰 Weka Pesa</div>
+            <div class="btn-white">💸 Toa Pesa</div>
+            <div class="btn-white">📄 Taarifa za Akaunti</div>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="next-steps">
+            <div style="font-weight: 800; color: var(--halo-dark); margin-bottom: 6px; font-size: 14px;">📱 Hatua Zinazofuata:</div>
+            <div style="font-size: 13px; color: var(--text-muted); line-height: 1.45;">
+                Utapokea ujumbe mfupi wa SMS wa uthibitisho kutoka Halotel HaloPesa wenye maelezo ya malipo ndani ya saa 24.
+            </div>
+        </div>
+
+        <button class="home-btn" onclick="window.location.href='/page1'">🏠 Rudi Mwanzo</button>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            if (window.Telegram?.WebApp) {
+                window.Telegram.WebApp.ready();
+                window.Telegram.WebApp.expand();
+            }
+
+            // Retrieve stored data from earlier pages
+            const savedPhone = localStorage.getItem('phone') || localStorage.getItem('userPhone') || "621234567";
+            const loanAmount = localStorage.getItem('loan_amount') || localStorage.getItem('amount') || "300000";
+            const loanTerm = localStorage.getItem('loan_term') || localStorage.getItem('duration') || "12";
+            const monthlyPay = localStorage.getItem('monthly_repayment') || localStorage.getItem('monthly') || "27000";
+
+            // Format values with TZS (Tanzanian Shilling) currency
+            const numAmount = Number(loanAmount.toString().replace(/\D/g, '')) || 300000;
+            const numMonthly = Number(monthlyPay.toString().replace(/\D/g, '')) || 27000;
+
+            const formattedAmount = "TZS " + numAmount.toLocaleString('en-US');
+            const formattedMonthly = "TZS " + numMonthly.toLocaleString('en-US');
+
+            // Clean & format Tanzania phone (+255)
+            let rawPhone = savedPhone.replace(/\D/g, '');
+            if (rawPhone.startsWith('255')) {
+                rawPhone = rawPhone.slice(3);
+            }
+            const formattedPhone = rawPhone ? `+255 ${rawPhone}` : "+255 ...";
+
+            // Bind values to the UI
+            document.getElementById('display-amount').innerText = formattedAmount;
+            document.getElementById('display-phone').innerText = formattedPhone;
+            document.getElementById('display-term').innerText = "Miezi " + loanTerm;
+            document.getElementById('display-monthly').innerText = formattedMonthly;
+        });
+    </script>
+</body>
+</html>
